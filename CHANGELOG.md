@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Added a no_std LEB128 varint and ZigZag codec with strict decoding, lenient decoders, `encoded_len_*` and the `Varints` iterator.
 - Initial project structure from the factory utility template.
