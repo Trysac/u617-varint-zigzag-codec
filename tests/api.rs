@@ -46,9 +46,8 @@ fn encodes_300() {
 }
 
 #[test]
-#[allow(clippy::unreadable_literal)]
 fn literal_max_and_needed_field() {
-    assert_eq!(zigzag64(i64::MIN), 18446744073709551615);
+    assert_eq!(zigzag64(i64::MIN), 18_446_744_073_709_551_615);
     let mut buf = [0u8; 1];
     let err = encode_u64(300, &mut buf).unwrap_err();
     let EncodeError::BufferTooSmall { needed } = err else {
