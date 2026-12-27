@@ -1,31 +1,9 @@
 # Architecture
 
-## Purpose
+The crate is a single `no_std` module in `src/lib.rs` with no dependencies and no allocation.
 
-`trysac-varint-zigzag-codec` is a small, dependency-free Rust library: Encodes integers as LEB128 varints and ZigZag for no_std targets, rejects overlong input and works on slices without allocation
-
-## Shape
-
-```text
-caller code --> crate varint_zigzag_codec (src/lib.rs)
-                    |
-                    +-- pure functions, no I/O, no global mutable state
-                    +-- private modules under src/ (optional)
-```
-
-- **Public API**: every `pub` item reachable from `src/lib.rs`. Private modules and `pub(crate)` items
-  may change without a major version.
-- **Errors**: invalid input returns `Err` with the crate's `Error` enum (`#[non_exhaustive]`, so new
-  variants are not breaking). The library never panics on input, prints or exits.
-- **Side effects**: none. If a feature needs I/O, accept a trait (`std::io::Read` or a small custom
-  one) instead of opening resources, and record the choice in an ADR.
-- **Safety**: `unsafe` code is forbidden by the crate's lints.
-
-## Quality contract
-
-`scripts/check` is the single definition of the gates; `fabrica.json` tells the factory and CI
-how to run it. See [TESTING.md](TESTING.md).
-
-## Decisions
-
-Architecture decisions are recorded in [decisions/](decisions/) as numbered ADRs.
+- Encoders write into a caller slice. They compute the needed length first and write nothing when the slice is too short.
+- One private decoder handles `u32` and `u64`. It limits the byte count (5 or 10), checks the last byte for overflow and rejects a trailing zero byte as overlong unless the lenient variant is used.
+- Signed values go through ZigZag before the unsigned codec.
+- `Varints` iterates over a slice and fuses after the first error, so a corrupt stream is never read past the error.
+- Errors are `EncodeError` and `DecodeError`, both with a stable `code()`.

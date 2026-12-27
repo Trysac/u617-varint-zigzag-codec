@@ -11,16 +11,16 @@ Encodes integers as LEB128 varints and ZigZag for no_std targets, rejects overlo
 
 ## Timeline
 
-| Date | Event |
-|---|---|
+| Date | Event                                                 |
+| ---- | ----------------------------------------------------- |
 | 2026 | Repository created from the factory utility template. |
 
 ## Effort metrics
 
 Measured values only; a value that has not been measured stays "pending measurement".
 
-| Metric | Value |
-|---|---|
-| Tokens (input / output) | pending measurement |
-| Hours (human) | pending measurement |
-| Cost (USD) | pending measurement |
+| Metric                  | Value               |
+| ----------------------- | ------------------- |
+| Tokens (input / output) | 135596 / 22001      |
+| Hours (human)           | pending measurement |
+| Cost (USD)              | 0.1545              |

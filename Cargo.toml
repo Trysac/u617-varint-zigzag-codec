@@ -22,7 +22,7 @@ conformance = []
 [dependencies]
 
 [dev-dependencies]
-proptest = { version = "1", default-features = false, features = ["std"] }
+proptest = { version = ">=1,<2", default-features = false, features = ["std"] }
 
 [lints.rust]
 unsafe_code = "forbid"
